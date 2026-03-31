@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GalleryGrid from "../components/gallery/GalleryGrid.astro";
+
+let gallery = [];
+
+try {
+  const res = await fetch("https://app.hasantour.id/api/v1/gallery", {
+    headers: { Accept: "application/json" },
+  });
+
+  if (res.ok) {
+    const json = await res.json();
+    gallery = Array.isArray(json.data) ? json.data : [];
+  }
+} catch (e) {
+  console.error(e);
+}
+---
+
+<BaseLayout
+  title="Galeri Perjalanan Umrah | Hasan Tour"
+  description="Dokumentasi perjalanan umrah jamaah Hasan Tour & Travel"
+>
+
+  <!-- HEADER -->
+  <section class="section container gallery-header">
+    <h1>Galeri Perjalanan Umrah</h1>
+    <p>Dokumentasi keberangkatan & ibadah jamaah Hasan Tour</p>
+  </section>
+
+  <!-- GRID -->
+  <GalleryGrid gallery={gallery} />
+
+</BaseLayout>

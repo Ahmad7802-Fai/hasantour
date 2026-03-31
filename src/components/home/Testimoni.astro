@@ -1,0 +1,38 @@
+---
+import "swiper/css";
+import "swiper/css/pagination";
+
+const { testimoni = [] } = Astro.props;
+---
+
+<section class="section testimonial">
+  <div class="container">
+    <header class="section-header">
+      <h2 class="section-title">Testimoni Jamaah</h2>
+    </header>
+
+    {testimoni.length === 0 ? (
+      <p class="empty-state">Testimoni akan segera ditampilkan.</p>
+    ) : (
+      <swiper-container
+        slides-per-view="1"
+        pagination="true"
+        autoplay-delay="5000"
+      >
+        {testimoni.map((t) => (
+          <swiper-slide>
+            <article class="testimonial-card">
+              <p>“{t.testimoni ?? t.pesan}”</p>
+              <strong>{t.nama}</strong>
+            </article>
+          </swiper-slide>
+        ))}
+      </swiper-container>
+    )}
+  </div>
+
+  <script type="module">
+    import { register } from "swiper/element/bundle";
+    register();
+  </script>
+</section>

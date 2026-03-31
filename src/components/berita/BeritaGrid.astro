@@ -1,0 +1,50 @@
+---
+const { berita = [] } = Astro.props;
+---
+
+<section class="section container">
+
+  {berita.length === 0 ? (
+    <p class="empty-state">
+      Berita akan segera diperbarui.
+    </p>
+  ) : (
+    <div class="berita-grid">
+
+      {berita.map((b) => (
+        <article class="berita-card">
+          
+          {b.thumbnail && (
+            <div class="berita-media">
+              <img
+                src={`https://app.hasantour.id/storage/${b.thumbnail}`}
+                alt={b.judul}
+                loading="lazy"
+              />
+            </div>
+          )}
+
+          <div class="berita-content">
+            <h3 class="berita-title">{b.judul}</h3>
+
+            <p class="berita-excerpt">
+              {b.excerpt ?? b.konten?.slice(0, 120)}…
+            </p>
+
+            <a
+              href={`https://app.hasantour.id/berita/${b.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="berita-link"
+            >
+              Baca Selengkapnya →
+            </a>
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+  )}
+
+</section>

@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const {
+  title = "Hasan Tour & Travel | Umrah Aman & Terpercaya",
+  description = "Travel umrah resmi, aman, dan terpercaya. Berizin Kemenag RI, keberangkatan pasti, hotel dekat Masjidil Haram & Nabawi.",
+  canonical = Astro.url.href,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- ================= BASIC ================= -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  <!-- ================= SEO ================= -->
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Hasan Tour & Travel" />
+
+  <!-- ================= FAVICON ================= -->
+  <link rel="icon" href="/images/icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/images/icon.png" />
+
+  <!-- ================= OPEN GRAPH ================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hasan Tour & Travel" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="https://hasantour.id/images/og-cover.jpg" />
+
+  <!-- ================= TWITTER ================= -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content="https://hasantour.id/images/og-cover.jpg" />
+
+  <!-- ================= SCHEMA.ORG ================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "@id": "https://hasantour.id/#travelagency",
+    "name": "Hasan Tour & Travel",
+    "url": "https://hasantour.id",
+    "logo": "https://hasantour.id/images/icon.png",
+    "image": "https://hasantour.id/images/og-cover.jpg",
+    "description": "Travel umrah resmi dan terpercaya. Berizin Kemenag RI, keberangkatan pasti, hotel dekat Masjidil Haram & Nabawi.",
+    "telephone": "+62XXXXXXXXXX",
+    "email": "info@hasantour.id",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "ID"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Indonesia"
+    },
+    "sameAs": [
+      "https://www.instagram.com/hasantour",
+      "https://www.facebook.com/hasantour"
+    ]
+  }
+  </script>
+
+  <!-- ================= PERFORMANCE ================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <Header />
+
+  <!-- ================= MAIN ================= -->
+  <main id="content">
+    <slot />
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <Footer />
+</body>
+</html>

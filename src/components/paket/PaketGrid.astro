@@ -1,0 +1,58 @@
+---
+const { paket = [], nearestId = null } = Astro.props;
+---
+
+<section class="section container">
+  <div class="paket-grid">
+
+    {paket.map(p => (
+      <article
+        class={`paket-card ${p.id === nearestId ? "is-nearest" : ""}`}
+        data-title={p.title?.toLowerCase()}
+        data-date={p.tglberangkat}
+        data-price={p.quad}
+      >
+
+        {/* 🔥 BADGE */}
+        {p.id === nearestId && (
+          <div class="paket-badge">
+            🔥 Berangkat Terdekat
+          </div>
+        )}
+
+        <div class="paket-media">
+          <img
+            src={`https://app.hasantour.id/storage/${p.photo}`}
+            alt={p.title}
+            loading="lazy"
+          />
+        </div>
+
+        <div class="paket-content">
+          <h3>{p.title}</h3>
+
+          <p class="paket-date">
+            📅 {p.tglberangkat}
+          </p>
+
+          <div class="paket-price">
+            Mulai
+            <strong>
+              Rp {Number(p.quad).toLocaleString("id-ID")}
+            </strong>
+          </div>
+
+          <a
+            href={`https://app.hasantour.id/paket-umrah/${p.slug}`}
+            target="_blank"
+            class="paket-cta"
+          >
+            Detail Paket →
+          </a>
+        </div>
+
+      </article>
+    ))}
+
+  </div>
+</section>

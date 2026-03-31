@@ -1,0 +1,21 @@
+---
+import GalleryCoverflowClient from "./GalleryCoverflow.client.jsx";
+
+const { gallery = [] } = Astro.props;
+---
+
+<section class="section gallery">
+  <div class="container">
+    <header class="section-header">
+      <h2 class="section-title">Galeri Perjalanan</h2>
+      <p class="section-desc">
+        Dokumentasi perjalanan ibadah jamaah Hasan Tour
+      </p>
+    </header>
+
+    <GalleryCoverflowClient
+      gallery={gallery}
+      client:only="react"
+    />
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+const { gallery = [] } = Astro.props;
+---
+
+<section class="section container">
+  {gallery.length === 0 ? (
+    <p class="empty-state">
+      Galeri akan segera ditampilkan.
+    </p>
+  ) : (
+    <div class="gallery-grid">
+
+      {gallery.map((g) => (
+        <figure class="gallery-item">
+          <img
+            src={`https://app.hasantour.id/storage/${g.photo}`}
+            alt={g.caption ?? "Dokumentasi Umrah Hasan Tour"}
+            loading="lazy"
+          />
+          {g.caption && (
+            <figcaption>{g.caption}</figcaption>
+          )}
+        </figure>
+      ))}
+
+    </div>
+  )}
+</section>

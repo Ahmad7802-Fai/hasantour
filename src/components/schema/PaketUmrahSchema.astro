@@ -1,0 +1,30 @@
+---
+const { paket = [] } = Astro.props;
+
+const schemas = paket.map((p) => ({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": `https://hasantour.id/paket/${p.slug}#product`,
+  "name": p.title,
+  "image": `https://app.hasantour.id/storage/${p.photo}`,
+  "description": `Paket Umrah ${p.title} dengan keberangkatan ${p.tglberangkat}. Hotel dekat Masjidil Haram & Nabawi.`,
+  "brand": {
+    "@type": "TravelAgency",
+    "name": "Hasan Tour & Travel"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": `https://app.hasantour.id/paket-umrah/${p.slug}`,
+    "priceCurrency": "IDR",
+    "price": p.quad,
+    "availability": "https://schema.org/InStock",
+    "validFrom": p.tglberangkat
+  }
+}));
+---
+
+{schemas.map(schema => (
+  <script type="application/ld+json">
+    {JSON.stringify(schema)}
+  </script>
+))}

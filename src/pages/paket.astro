@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PaketFilter from "../components/paket/PaketFilter.astro";
+import PaketGrid from "../components/paket/PaketGrid.astro";
+
+let paket = [];
+
+try {
+  const res = await fetch("https://app.hasantour.id/api/v1/paket-umrah", {
+    headers: { Accept: "application/json" }
+  });
+
+  if (res.ok) {
+    const json = await res.json();
+    paket = Array.isArray(json.data) ? json.data : [];
+  }
+} catch (e) {
+  console.error(e);
+}
+
+// ==============================
+// SORT + BERANGKAT TERDEKAT
+// ==============================
+const today = new Date();
+
+paket = paket
+  .filter(p => p.is_active === "1" || p.is_active === 1)
+  .sort((a, b) => new Date(a.tglberangkat) - new Date(b.tglberangkat));
+
+// ID paket berangkat terdekat
+const nearestId = paket.find(p => new Date(p.tglberangkat) >= today)?.id ?? null;
+---
+
+<BaseLayout title="Paket Umrah | Hasan Tour">
+
+  <section class="section container paket-header">
+    <h1>Paket Umrah</h1>
+    <p>Pilih paket umrah terbaik sesuai jadwal & kebutuhan Anda</p>
+  </section>
+
+  <PaketFilter />
+  <PaketGrid paket={paket} nearestId={nearestId} />
+
+</BaseLayout>

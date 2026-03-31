@@ -1,0 +1,73 @@
+<header class="site-header">
+  <div class="container header-inner">
+
+    <!-- ================= BRAND ================= -->
+    <a href="/" class="brand">
+      <img
+        src="/images/hasantour1.png"
+        alt="Hasan Tour & Travel"
+        class="brand-logo"
+      />
+
+      <span class="brand-divider"></span>
+
+      <span class="brand-text">
+        <strong>Umrah Baik</strong>
+        <small>Satukan Keluarga</small>
+      </span>
+    </a>
+
+    <!-- ================= TOGGLE (MOBILE) ================= -->
+    <button
+      class="nav-toggle"
+      aria-label="Buka menu"
+      aria-expanded="false"
+      data-toggle
+    >
+      ☰
+    </button>
+
+    <!-- ================= NAV ================= -->
+    <nav class="nav" data-nav>
+      <a href="/">Home</a>
+      <a href="/tentang">Tentang Kami</a>
+      <a href="/paket">Paket Umrah</a>
+      <a href="/gallery">Galeri</a>
+      <a href="/berita">Berita</a>
+      <a href="/team">Tim</a>
+
+      <a
+        href="https://app.hasantour.id/login"
+        class="btn-login"
+        target="_blank"
+        rel="noopener"
+      >
+        Login
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- ================= MOBILE NAV SCRIPT ================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.querySelector("[data-toggle]");
+    const nav = document.querySelector("[data-nav]");
+
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    // auto close ketika klik menu (mobile UX bagus)
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+const res = await fetch(`${Astro.url.origin}/api/gallery`);
+const json = await res.json();
+const gallery = json.data ?? [];
+---
+
+<section class="section gallery">
+  <div class="container">
+    <header class="section-header">
+      <h2 class="section-title">Galeri Perjalanan</h2>
+    </header>
+
+    {gallery.length === 0 ? (
+      <p class="empty-state">Galeri akan segera ditampilkan.</p>
+    ) : (
+      <div class="gallery-grid">
+        {gallery.slice(0, 12).map((g) => (
+          <figure class="gallery-item">
+            <img
+              src={`https://app.hasantour.id/storage/${g.photo}`}
+              alt={g.caption ?? "Dokumentasi Umrah"}
+              loading="lazy"
+            />
+          </figure>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
