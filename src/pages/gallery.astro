@@ -1,21 +1,19 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import GalleryGrid from "../components/gallery/GalleryGrid.astro";
-import { fetchApi } from "../lib/api";
-
-const gallery = await fetchApi("/api/v1/gallery");
+import GalleryGridClient from "../components/gallery/GalleryGridClient.jsx";
 ---
 
 <BaseLayout
   title="Galeri Perjalanan Umrah | Hasan Tour"
   description="Dokumentasi perjalanan umrah jamaah Hasan Tour & Travel"
 >
-  <!-- HEADER -->
   <section class="section container gallery-header">
     <h1>Galeri Perjalanan Umrah</h1>
-    <p>Dokumentasi keberangkatan & ibadah jamaah Hasan Tour</p>
+    <p>
+      Dokumentasi keberangkatan & ibadah jamaah Hasan Tour
+    </p>
   </section>
 
-  <!-- GRID -->
-  <GalleryGrid gallery={gallery} />
+  <GalleryGridClient client:load />
 </BaseLayout>

@@ -1,21 +1,19 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BeritaGrid from "../components/berita/BeritaGrid.astro";
-import { fetchApi } from "../lib/api";
-
-const berita = await fetchApi("/api/v1/berita");
+import BeritaGridClient from "../components/berita/BeritaGridClient.jsx";
 ---
 
 <BaseLayout
   title="Berita & Artikel Umrah | Hasan Tour"
   description="Informasi, tips, dan berita terbaru seputar umrah bersama Hasan Tour"
 >
-  <!-- HEADER -->
   <section class="section container berita-header">
     <h1>Berita & Artikel Umrah</h1>
-    <p>Informasi terbaru, tips ibadah, dan update perjalanan umrah</p>
+    <p>
+      Informasi terbaru, tips ibadah, dan update perjalanan umrah
+    </p>
   </section>
 
-  <!-- LIST -->
-  <BeritaGrid berita={berita} />
+  <BeritaGridClient client:load />
 </BaseLayout>

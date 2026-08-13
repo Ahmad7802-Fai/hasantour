@@ -1,12 +1,40 @@
+
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Autoplay } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 
-export default function GalleryCoverflowClient({ gallery = [] }) {
+import { useLiveApi } from "../../lib/useLiveApi";
+
+export default function GalleryCoverflowClient() {
+  const {
+    data: gallery,
+    status,
+  } = useLiveApi("/api/v1/gallery");
+
+  if (status === "loading") {
+    return (
+      <p className="empty-state">
+        Memuat galeri...
+      </p>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <p className="empty-state">
+        Galeri belum dapat dimuat.
+      </p>
+    );
+  }
+
   if (!gallery.length) {
-    return <p className="empty-state">Galeri akan segera ditampilkan.</p>;
+    return (
+      <p className="empty-state">
+        Galeri akan segera ditampilkan.
+      </p>
+    );
   }
 
   return (
@@ -28,7 +56,10 @@ export default function GalleryCoverflowClient({ gallery = [] }) {
       className="gallery-coverflow"
     >
       {gallery.map((g) => (
-        <SwiperSlide key={g.id} style={{ width: "300px" }}>
+        <SwiperSlide
+          key={g.id}
+          style={{ width: "300px" }}
+        >
           <img
             src={g.photo_url}
             alt={g.title || "Galeri Umrah"}

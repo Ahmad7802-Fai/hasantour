@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BeritaDetailClient from "../../components/berita/BeritaDetailClient.jsx";
+---
+
+<BaseLayout
+  title="Berita Umrah | Hasan Tour"
+  description="Informasi dan artikel terbaru seputar perjalanan dan ibadah umrah."
+>
+  <BeritaDetailClient client:load />
+</BaseLayout>

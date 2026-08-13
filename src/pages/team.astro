@@ -1,45 +1,17 @@
+
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { fetchApi, storageUrl } from "../lib/api";
-
-const team = await fetchApi("/api/v1/team");
+import TeamPageClient from "../components/team/TeamPageClient.jsx";
 ---
 
 <BaseLayout
   title="Tim Hasan Tour & Travel"
   description="Tim profesional Hasan Tour & Travel yang siap mendampingi perjalanan umrah Anda"
 >
-  <!-- ================= HEADER ================= -->
   <section class="section container team-header">
     <h1>Tim Hasan Tour & Travel</h1>
     <p>Didukung oleh tim profesional & berpengalaman</p>
   </section>
 
-  <!-- ================= LIST ================= -->
-  <section class="section container team-list">
-    {team.length === 0 ? (
-      <p class="empty-state">Data tim sedang diperbarui.</p>
-    ) : (
-      <div class="team-grid">
-        {team.map((t) => (
-          <article class="team-card" key={t.id}>
-            <div class="team-photo">
-              <img
-                src={storageUrl(t.photo, "/images/avatar-placeholder.png")}
-                alt={t.nama}
-                loading="lazy"
-              />
-            </div>
-
-            <div class="team-content">
-              <h3>{t.nama}</h3>
-              <p class="team-role">{t.jabatan}</p>
-
-              {t.deskripsi && <p class="team-desc">{t.deskripsi}</p>}
-            </div>
-          </article>
-        ))}
-      </div>
-    )}
-  </section>
+  <TeamPageClient client:load />
 </BaseLayout>

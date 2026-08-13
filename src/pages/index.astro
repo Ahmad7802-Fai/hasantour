@@ -4,16 +4,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 // HOME SECTIONS
 import Hero from "../components/home/Hero.astro";
 import Trust from "../components/home/Trust.astro";
-import PaketUmrah from "../components/home/PaketUmrah.astro";
+import PaketUmrahClient from "../components/home/PaketUmrahClient.jsx";
 import WhyUs from "../components/home/WhyUs.astro";
 import TestimoniSlider from "../components/home/TestimoniSlider.astro";
 import GalleryCoverflow from "../components/home/GalleryCoverflow.astro";
 
-import { fetchApi } from "../lib/api";
-
-const paket = await fetchApi("/api/v1/paket-umrah");
-const testimoni = await fetchApi("/api/v1/testimoni");
-const gallery = await fetchApi("/api/v1/gallery");
 ---
 
 <BaseLayout
@@ -27,14 +22,14 @@ const gallery = await fetchApi("/api/v1/gallery");
   <Trust />
 
   <!-- PAKET UMRAH (HOMEPAGE FEATURED) -->
-  <PaketUmrah paket={paket} />
+  <PaketUmrahClient client:load />
 
   <!-- WHY US -->
   <WhyUs />
 
   <!-- TESTIMONI (SLIDER) -->
-  <TestimoniSlider testimoni={testimoni} />
+  <TestimoniSlider />
 
   <!-- GALERI (COVERFLOW) -->
-  <GalleryCoverflow gallery={gallery} />
+  <GalleryCoverflow />
 </BaseLayout>

@@ -1,7 +1,6 @@
+
 ---
 import GalleryCoverflowClient from "./GalleryCoverflow.client.jsx";
-
-const { gallery = [] } = Astro.props;
 ---
 
 <section class="section gallery">
@@ -13,9 +12,6 @@ const { gallery = [] } = Astro.props;
       </p>
     </header>
 
-    <GalleryCoverflowClient
-      gallery={gallery}
-      client:only="react"
-    />
+    <GalleryCoverflowClient client:load />
   </div>
 </section>

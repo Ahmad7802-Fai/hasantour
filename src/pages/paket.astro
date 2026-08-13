@@ -1,27 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PaketFilter from "../components/paket/PaketFilter.astro";
-import PaketGrid from "../components/paket/PaketGrid.astro";
-import { fetchApi } from "../lib/api";
-
-let paket = await fetchApi("/api/v1/paket-umrah");
-
-// ==============================
-// SORT + BERANGKAT TERDEKAT
-// ==============================
-const today = new Date();
-
-paket = paket
-  .filter((p) => p.is_active === "1" || p.is_active === 1)
-  .sort(
-    (a, b) =>
-      new Date(a.tglberangkat).getTime() -
-      new Date(b.tglberangkat).getTime()
-  );
-
-// ID paket berangkat terdekat
-const nearestId =
-  paket.find((p) => new Date(p.tglberangkat) >= today)?.id ?? null;
+import PaketPageClient from "../components/paket/PaketPageClient.jsx";
 ---
 
 <BaseLayout title="Paket Umrah | Hasan Tour">
@@ -30,6 +9,5 @@ const nearestId =
     <p>Pilih paket umrah terbaik sesuai jadwal & kebutuhan Anda</p>
   </section>
 
-  <PaketFilter />
-  <PaketGrid paket={paket} nearestId={nearestId} />
+  <PaketPageClient client:load />
 </BaseLayout>

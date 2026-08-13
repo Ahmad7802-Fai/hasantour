@@ -1,73 +1,17 @@
+
 ---
-import { storageUrl } from "../../lib/api";
-
-const { testimoni = [] } = Astro.props;
-
-const getAvatar = (t) => {
-  if (t.photo) return storageUrl(t.photo);
-  if (t.avatar) return storageUrl(t.avatar);
-
-  return "/images/avatar-placeholder.png";
-};
+import TestimoniSliderClient from "./TestimoniSliderClient.jsx";
 ---
-
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-/>
 
 <section class="section testimonial">
   <div class="container">
     <header class="section-header">
       <h2 class="section-title">Testimoni Jamaah</h2>
-      <p class="section-desc">Pengalaman jamaah yang telah berangkat</p>
+      <p class="section-desc">
+        Pengalaman jamaah yang telah berangkat
+      </p>
     </header>
 
-    {testimoni.length === 0 ? (
-      <p class="empty-state">Testimoni akan segera ditampilkan.</p>
-    ) : (
-      <swiper-container
-        slides-per-view="1"
-        space-between="24"
-        autoplay-delay="4000"
-        autoplay-disable-on-interaction="false"
-        loop={testimoni.length > 1 ? "true" : "false"}
-        pagination="true"
-        breakpoints='{
-          "768": { "slidesPerView": 2 },
-          "1024": { "slidesPerView": 3 }
-        }'
-      >
-        {testimoni.map((t) => (
-          <swiper-slide>
-            <article class="testimonial-card">
-              <div class="testimonial-head">
-                <img
-                  class="testimonial-avatar"
-                  src={getAvatar(t)}
-                  alt={t.nama ?? "Jamaah Hasan Tour"}
-                  loading="lazy"
-                />
-
-                <div>
-                  <strong class="testimonial-name">
-                    {t.nama ?? "Jamaah Hasan Tour"}
-                  </strong>
-                </div>
-              </div>
-
-              <p class="testimonial-text">
-                “{t.testimoni ?? t.pesan ?? ""}”
-              </p>
-            </article>
-          </swiper-slide>
-        ))}
-      </swiper-container>
-    )}
+    <TestimoniSliderClient client:only="react" />
   </div>
 </section>
-
-<script
-  type="module"
-  src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"
-></script>
