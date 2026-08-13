@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-{/* test deploy */}
+
 // HOME SECTIONS
 import Hero from "../components/home/Hero.astro";
 import Trust from "../components/home/Trust.astro";
@@ -9,44 +9,11 @@ import WhyUs from "../components/home/WhyUs.astro";
 import TestimoniSlider from "../components/home/TestimoniSlider.astro";
 import GalleryCoverflow from "../components/home/GalleryCoverflow.astro";
 
-/* =========================
-   FETCH HELPER (SERVER)
-========================= */
-async function fetchApi(url) {
-  try {
-    const res = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-      },
-    });
+import { fetchApi } from "../lib/api";
 
-    if (!res.ok) {
-      console.error("API ERROR:", url, res.status);
-      return [];
-    }
-
-    const json = await res.json();
-    return Array.isArray(json.data) ? json.data : [];
-  } catch (err) {
-    console.error("FETCH FAILED:", url, err);
-    return [];
-  }
-}
-
-/* =========================
-   FETCH DATA
-========================= */
-const paket = await fetchApi(
-  "https://app.hasantour.id/api/v1/paket-umrah"
-);
-
-const testimoni = await fetchApi(
-  "https://app.hasantour.id/api/v1/testimoni"
-);
-
-const gallery = await fetchApi(
-  "https://app.hasantour.id/api/v1/gallery"
-);
+const paket = await fetchApi("/api/v1/paket-umrah");
+const testimoni = await fetchApi("/api/v1/testimoni");
+const gallery = await fetchApi("/api/v1/gallery");
 ---
 
 <BaseLayout

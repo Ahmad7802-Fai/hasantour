@@ -1,30 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { fetchApi, storageUrl } from "../lib/api";
 
-let team = [];
-
-try {
-  const res = await fetch(
-    "https://app.hasantour.id/api/v1/team",
-    {
-      headers: { Accept: "application/json" }
-    }
-  );
-
-  if (res.ok) {
-    const json = await res.json();
-    team = Array.isArray(json.data) ? json.data : [];
-  }
-} catch (e) {
-  console.error("TEAM API ERROR:", e);
-}
+const team = await fetchApi("/api/v1/team");
 ---
 
 <BaseLayout
   title="Tim Hasan Tour & Travel"
   description="Tim profesional Hasan Tour & Travel yang siap mendampingi perjalanan umrah Anda"
 >
-
   <!-- ================= HEADER ================= -->
   <section class="section container team-header">
     <h1>Tim Hasan Tour & Travel</h1>
@@ -33,7 +17,6 @@ try {
 
   <!-- ================= LIST ================= -->
   <section class="section container team-list">
-
     {team.length === 0 ? (
       <p class="empty-state">Data tim sedang diperbarui.</p>
     ) : (
@@ -42,11 +25,7 @@ try {
           <article class="team-card" key={t.id}>
             <div class="team-photo">
               <img
-                src={
-                  t.photo
-                    ? `https://app.hasantour.id/storage/${t.photo}`
-                    : "/images/avatar-placeholder.png"
-                }
+                src={storageUrl(t.photo, "/images/avatar-placeholder.png")}
                 alt={t.nama}
                 loading="lazy"
               />
@@ -56,15 +35,11 @@ try {
               <h3>{t.nama}</h3>
               <p class="team-role">{t.jabatan}</p>
 
-              {t.deskripsi && (
-                <p class="team-desc">{t.deskripsi}</p>
-              )}
+              {t.deskripsi && <p class="team-desc">{t.deskripsi}</p>}
             </div>
           </article>
         ))}
       </div>
     )}
-
   </section>
-
 </BaseLayout>

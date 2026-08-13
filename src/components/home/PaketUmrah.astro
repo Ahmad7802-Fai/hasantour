@@ -1,4 +1,6 @@
 ---
+import { storageUrl } from "../../lib/api";
+
 /*
   Props:
   - paket: Array dari API
@@ -13,15 +15,17 @@ const { paket = [] } = Astro.props;
  * - Ambil hanya 3 paket
  */
 const paketHome = [...paket]
-  .filter(p => p.is_active === "1" || p.is_active === 1)
+  .filter((p) => p.is_active === "1" || p.is_active === 1)
   .sort((a, b) => {
     if (a.tglberangkat && b.tglberangkat) {
-      return new Date(a.tglberangkat) - new Date(b.tglberangkat);
+      return new Date(a.tglberangkat).getTime() - new Date(b.tglberangkat).getTime();
     }
+
     return (a.id ?? 0) - (b.id ?? 0);
   })
   .slice(0, 3);
 ---
+
 <section id="paket" class="section container paket-featured">
   <header class="section-header">
     <h2 class="section-title">Paket Umrah</h2>
@@ -37,14 +41,12 @@ const paketHome = [...paket]
   ) : (
     <div class="paket-grid">
       {paketHome.map((p, index) => (
-        <article
-          class={`paket-card ${index === 0 ? "highlight" : ""}`}
-        >
+        <article class={`paket-card ${index === 0 ? "highlight" : ""}`}>
           {/* MEDIA */}
           <div class="paket-media">
             <img
-              src={`https://app.hasantour.id/storage/${p.photo}`}
-              alt={p.title}
+              src={storageUrl(p.photo, "/images/paket-placeholder.png")}
+              alt={p.title ?? "Paket Umrah"}
               loading="lazy"
             />
           </div>

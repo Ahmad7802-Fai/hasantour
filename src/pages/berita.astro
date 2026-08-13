@@ -1,28 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BeritaGrid from "../components/berita/BeritaGrid.astro";
+import { fetchApi } from "../lib/api";
 
-let berita = [];
-
-try {
-  const res = await fetch("https://app.hasantour.id/api/v1/berita", {
-    headers: { Accept: "application/json" },
-  });
-
-  if (res.ok) {
-    const json = await res.json();
-    berita = Array.isArray(json.data) ? json.data : [];
-  }
-} catch (e) {
-  console.error(e);
-}
+const berita = await fetchApi("/api/v1/berita");
 ---
 
 <BaseLayout
   title="Berita & Artikel Umrah | Hasan Tour"
   description="Informasi, tips, dan berita terbaru seputar umrah bersama Hasan Tour"
 >
-
   <!-- HEADER -->
   <section class="section container berita-header">
     <h1>Berita & Artikel Umrah</h1>
@@ -31,5 +18,4 @@ try {
 
   <!-- LIST -->
   <BeritaGrid berita={berita} />
-
 </BaseLayout>

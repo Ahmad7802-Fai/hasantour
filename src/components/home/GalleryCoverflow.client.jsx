@@ -4,7 +4,7 @@ import { EffectCoverflow, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 
-export default function GalleryCoverflowClient({ gallery }) {
+export default function GalleryCoverflowClient({ gallery = [] }) {
   if (!gallery.length) {
     return <p className="empty-state">Galeri akan segera ditampilkan.</p>;
   }
@@ -16,7 +16,7 @@ export default function GalleryCoverflowClient({ gallery }) {
       grabCursor={true}
       centeredSlides={true}
       slidesPerView="auto"
-      loop={true}
+      loop={gallery.length > 1}
       autoplay={{ delay: 2500 }}
       coverflowEffect={{
         rotate: 30,
@@ -27,11 +27,11 @@ export default function GalleryCoverflowClient({ gallery }) {
       }}
       className="gallery-coverflow"
     >
-      {gallery.map((g, i) => (
-        <SwiperSlide key={i} style={{ width: "300px" }}>
+      {gallery.map((g) => (
+        <SwiperSlide key={g.id} style={{ width: "300px" }}>
           <img
-            src={`https://app.hasantour.id/storage/${g.photo}`}
-            alt={g.caption || "Galeri Umrah"}
+            src={g.photo_url}
+            alt={g.title || "Galeri Umrah"}
             loading="lazy"
           />
         </SwiperSlide>

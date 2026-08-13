@@ -9,20 +9,22 @@ const { gallery = [] } = Astro.props;
     </p>
   ) : (
     <div class="gallery-grid">
-
       {gallery.map((g) => (
         <figure class="gallery-item">
           <img
-            src={`https://app.hasantour.id/storage/${g.photo}`}
-            alt={g.caption ?? "Dokumentasi Umrah Hasan Tour"}
+            src={g.photo_url}
+            alt={g.title ?? "Dokumentasi Umrah Hasan Tour"}
             loading="lazy"
           />
-          {g.caption && (
-            <figcaption>{g.caption}</figcaption>
+
+          {(g.title || g.category) && (
+            <figcaption>
+              {g.title && <strong>{g.title}</strong>}
+              {g.category && <span>{g.category}</span>}
+            </figcaption>
           )}
         </figure>
       ))}
-
     </div>
   )}
 </section>

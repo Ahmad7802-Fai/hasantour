@@ -1,10 +1,13 @@
 ---
+import { storageUrl } from "../../lib/api";
+
 const { testimoni = [] } = Astro.props;
 
 const getAvatar = (t) => {
-  if (t.photo) return `https://app.hasantour.id/storage/${t.photo}`;
-  if (t.avatar) return `https://app.hasantour.id/storage/${t.avatar}`;
-  return "/images/avatar-placeholder.png"; // simpan di public/images
+  if (t.photo) return storageUrl(t.photo);
+  if (t.avatar) return storageUrl(t.avatar);
+
+  return "/images/avatar-placeholder.png";
 };
 ---
 
@@ -28,7 +31,7 @@ const getAvatar = (t) => {
         space-between="24"
         autoplay-delay="4000"
         autoplay-disable-on-interaction="false"
-        loop="true"
+        loop={testimoni.length > 1 ? "true" : "false"}
         pagination="true"
         breakpoints='{
           "768": { "slidesPerView": 2 },
@@ -42,16 +45,19 @@ const getAvatar = (t) => {
                 <img
                   class="testimonial-avatar"
                   src={getAvatar(t)}
-                  alt={t.nama}
+                  alt={t.nama ?? "Jamaah Hasan Tour"}
                   loading="lazy"
                 />
+
                 <div>
-                  <strong class="testimonial-name">{t.nama}</strong>
+                  <strong class="testimonial-name">
+                    {t.nama ?? "Jamaah Hasan Tour"}
+                  </strong>
                 </div>
               </div>
 
               <p class="testimonial-text">
-                “{t.testimoni ?? t.pesan}”
+                “{t.testimoni ?? t.pesan ?? ""}”
               </p>
             </article>
           </swiper-slide>

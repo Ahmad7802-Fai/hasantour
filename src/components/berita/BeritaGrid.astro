@@ -1,24 +1,23 @@
 ---
+import { storageUrl } from "../../lib/api";
+
 const { berita = [] } = Astro.props;
 ---
 
 <section class="section container">
-
   {berita.length === 0 ? (
     <p class="empty-state">
       Berita akan segera diperbarui.
     </p>
   ) : (
     <div class="berita-grid">
-
       {berita.map((b) => (
         <article class="berita-card">
-          
           {b.thumbnail && (
             <div class="berita-media">
               <img
-                src={`https://app.hasantour.id/storage/${b.thumbnail}`}
-                alt={b.judul}
+                src={storageUrl(b.thumbnail)}
+                alt={b.judul ?? "Berita Hasan Tour"}
                 loading="lazy"
               />
             </div>
@@ -40,11 +39,8 @@ const { berita = [] } = Astro.props;
               Baca Selengkapnya →
             </a>
           </div>
-
         </article>
       ))}
-
     </div>
   )}
-
 </section>

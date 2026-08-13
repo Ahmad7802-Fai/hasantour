@@ -1,7 +1,7 @@
 ---
-const res = await fetch(`${Astro.url.origin}/api/gallery`);
-const json = await res.json();
-const gallery = json.data ?? [];
+import { fetchApi } from "../../lib/api";
+
+const gallery = await fetchApi("/api/v1/gallery");
 ---
 
 <section class="section gallery">
@@ -17,8 +17,8 @@ const gallery = json.data ?? [];
         {gallery.slice(0, 12).map((g) => (
           <figure class="gallery-item">
             <img
-              src={`https://app.hasantour.id/storage/${g.photo}`}
-              alt={g.caption ?? "Dokumentasi Umrah"}
+              src={g.photo_url}
+              alt={g.title ?? "Dokumentasi Umrah"}
               loading="lazy"
             />
           </figure>
